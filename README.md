@@ -1,13 +1,13 @@
-🛡️ Splunk SIEM Home Lab
+# Splunk SIEM Home Lab
 
-Windows Security Monitoring & RDP Brute Force Detection
+## Windows Security Monitoring & RDP Brute Force Detection
 
 <p align="center">   <strong>A Practical Security Operations Center (SOC) Home Lab Project</strong> </p>
 
 <p align="center">   <img src="https://img.shields.io/badge/SIEM-Splunk%20Enterprise-black?logo=splunk" />   <img src="https://img.shields.io/badge/OS-Windows10-blue" />   <img src="https://img.shields.io/badge/Endpoint-Sysmon-orange" />   <img src="https://img.shields.io/badge/Language-SPL-green" />   <img src="https://img.shields.io/badge/Virtualization-VirtualBox-blue" />   <img src="https://img.shields.io/badge/Focus-SOC%20Analyst-red" /> </p>
 
 
-## Project Overview
+# 1. Project Overview
 
 This project demonstrates the deployment and configuration of a Security Information and Event Management (SIEM) solution using Splunk Enterprise in an isolated VirtualBox home lab.
 
@@ -20,19 +20,12 @@ The main detection use case focuses on identifying repeated failed Remote Deskto
 The project demonstrates an end-to-end security monitoring workflow:
 
 * SIEM deployment and configuration.
-
 * Centralized Windows log collection.
-
 * Endpoint monitoring using Sysmon.
-
 * NSPL-based security event analysis.
-
 * RDP brute-force detection.
-
 * SOC dashboard development.
-
 * Security alert configuration and validation.
-
 * Incident investigation and documentation.
 
 Project Type: Cybersecurity / SOC Home Lab
@@ -40,7 +33,7 @@ Primary Focus: SIEM Operations and Detection Engineering
 Environment: Isolated VirtualBox Network
 
 
-## Project Objectives
+# 2. Project Objectives
 
 1.The main objectives of this project are:
 
@@ -65,7 +58,7 @@ Environment: Isolated VirtualBox Network
 11.Document findings using SOC investigation practices.
 
 
-## Lab Architecture
+# 3. Lab Architecture
 
 The following architecture represents the lab environment and security event collection pipeline.
 
@@ -138,7 +131,7 @@ The following architecture represents the lab environment and security event col
 * Dashboard visualizations display security monitoring results.
 
 
-## Technologies and Tools
+## 4. Technologies and Tools
 
 | Technology                 | Purpose                                    |
 | -------------------------- | ------------------------------------------ |
@@ -154,7 +147,7 @@ The following architecture represents the lab environment and security event col
 | SPL                        | Security log analysis and detection        |
 
 
-## Environment and Network Configuration
+## 5. Environment and Network Configuration
 
 ### Virtual Machine Configuration
 
@@ -199,7 +192,7 @@ sudo ss -tulpn | grep 9997
 http://localhost:8000
 ```
 
-## Implementation Steps
+## 6. Implementation Steps
 
 ### Step 1: Configure the VirtualBox Environment
 
@@ -364,7 +357,7 @@ Verify that the same events are available in Splunk.
 All testing is restricted to the authorized isolated home lab.
 
 
-# SPL Detection Queries
+# 7. SPL Detection Queries
 
 This section contains the primary SPL queries used for security monitoring and investigation.
 
@@ -478,7 +471,7 @@ index=main EventCode=22
 
 
 
-## Detection Use Cases
+# 8. Detection Use Cases
 
 ### Detection 01: Repeated Failed RDP Authentication
 
@@ -728,6 +721,19 @@ All security testing and authentication simulations are performed only against s
 This repository is intended to demonstrate SIEM administration, security monitoring, SPL development, detection engineering, and SOC investigation skills.
 
 No unauthorized systems or networks are targeted.
+
+
+# References and Learning Resources
+
+- Splunk Documentation: [https://docs.splunk.com/](https://docs.splunk.com/)
+- Splunk Search Reference: [https://docs.splunk.com/Documentation/Splunk/latest/SearchReference/WhatsInThisManual](https://docs.splunk.com/Documentation/Splunk/latest/SearchReference/WhatsInThisManual)
+- Microsoft Sysmon: [https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
+- MITRE ATT&CK: [https://attack.mitre.org/](https://attack.mitre.org/)
+- Windows Security Auditing: [https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/basic-audit-logon-events](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/basic-audit-logon-events)
+
+---
+
+\<p align="center">   \<strong>Built as a Practical SOC Analyst Home Lab Project\</strong>   \<br/>   \<sub>SIEM | Security Monitoring | Detection Engineering | Incident Investigation\</sub> \</p>
 
 
 
