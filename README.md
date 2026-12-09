@@ -19,21 +19,21 @@ The main detection use case focuses on identifying repeated failed Remote Deskto
 
 The project demonstrates an end-to-end security monitoring workflow:
 
-SIEM deployment and configuration.
+* SIEM deployment and configuration.
 
-Centralized Windows log collection.
+* Centralized Windows log collection.
 
-Endpoint monitoring using Sysmon.
+* Endpoint monitoring using Sysmon.
 
-SPL-based security event analysis.
+* NSPL-based security event analysis.
 
-RDP brute-force detection.
+* RDP brute-force detection.
 
-SOC dashboard development.
+* SOC dashboard development.
 
-Security alert configuration and validation.
+* Security alert configuration and validation.
 
-Incident investigation and documentation.
+* Incident investigation and documentation.
 
 Project Type: Cybersecurity / SOC Home Lab
 Primary Focus: SIEM Operations and Detection Engineering
@@ -42,24 +42,78 @@ Environment: Isolated VirtualBox Network
 
 ## Project Objectives
 
-The main objectives of this project are:
+1.The main objectives of this project are:
 
-Deploy Splunk Enterprise as a centralized SIEM platform.
+2.Deploy Splunk Enterprise as a centralized SIEM platform.
 
-Configure Splunk Universal Forwarder to transmit Windows logs.
+3.Configure Splunk Universal Forwarder to transmit Windows logs.
 
-Enable Windows Security auditing for authentication monitoring.
+4.Enable Windows Security auditing for authentication monitoring.
 
-Install Sysmon to capture endpoint process and network telemetry.
+5.Install Sysmon to capture endpoint process and network telemetry.
 
-Collect and analyze Windows Security and Sysmon events.
+6.Collect and analyze Windows Security and Sysmon events.
 
-Develop SPL queries to investigate suspicious activities.
+7.Develop SPL queries to investigate suspicious activities.
 
-Detect repeated failed RDP authentication attempts.
+8.Detect repeated failed RDP authentication attempts.
 
-Build a security monitoring dashboard.
+9.Build a security monitoring dashboard.
 
-Configure alerts for suspicious authentication activity.
+10.Configure alerts for suspicious authentication activity.
 
-Document findings using SOC investigation practices.
+11.Document findings using SOC investigation practices.
+
+
+## Lab Architecture
+
+The following architecture represents the lab environment and security event collection pipeline.
+
+                 VIRTUALBOX
+              HOST-ONLY NETWORK
+                192.168.56.0/24
+                       |
+          +------------+------------+
+          |                         |
+          v                         v
+  +----------------+       +----------------------+
+  |  KALI LINUX    |       |  WINDOWS 10 |
+  |                |       |                      |
+  | Splunk         |       | Sysmon               |
+  | Enterprise     |       | Windows Security     |
+  |                |       | Event Logs           |
+  | SIEM Server    |       |                      |
+  |                |       | Splunk Universal     |
+  | SPL Search     |       | Forwarder            |
+  +----------------+       +----------------------+
+          ^                         |
+          |                         |
+          |     TCP PORT 9997       |
+          +-------------------------+
+                       |
+                       v
+              +----------------+
+              | SPLUNK INDEXER |
+              |                |
+              | Log Collection |
+              | Event Analysis |
+              +----------------+
+                       |
+                       v
+              +----------------+
+              | SPL DETECTIONS |
+              |                |
+              | Failed Logins  |
+              | Successful     |
+              | Logins         |
+              | Sysmon Events  |
+              +----------------+
+                       |
+                       v
+              +----------------+
+              | SOC DASHBOARD  |
+              |                |
+              | Visualizations |
+              | Alerts         |
+              | Investigation  |
+              +----------------+
