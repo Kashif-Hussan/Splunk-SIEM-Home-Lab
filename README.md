@@ -530,7 +530,7 @@ index=main EventCode=22
 
 
 
-#9. SOC Security Monitoring Dashboard
+# 9. SOC Security Monitoring Dashboard
 
 A centralized dashboard was designed to provide visibility into Windows authentication events and endpoint activity.
 
@@ -560,6 +560,98 @@ The dashboard can be expanded with:
 - Suspicious authentication patterns.
 
 
+# 10. Alert Configuration
+
+A scheduled detection alert can be configured to identify repeated failed RDP login attempts.
+
+### Alert Name
+
+`Repeated Failed RDP Login Detection`
+
+### Detection Query
+
+```spl
+index=main EventCode=4625 Logon_Type=10
+| eval src=coalesce(Source_Network_Address, IpAddress)
+| eval user=coalesce(Account_Name, TargetUserName)
+| bin _time span=10m
+| stats count as Failed_Attempts
+    by _time src user
+| where Failed_Attempts >= 5
+```
+
+### Alert Configuration
+
+| Setting           | Value                                     |
+| ----------------- | ----------------------------------------- |
+| Alert Type        | Scheduled                                 |
+| Schedule          | Every 5 minutes                           |
+| Time Window       | 10 minutes                                |
+| Trigger Condition | Number of results greater than 0          |
+| Threshold         | 5 failed attempts                         |
+| Severity          | Medium                                    |
+| Action            | Configured notification or logging action |
+
+**Validation procedure:**
+
+1. Generate controlled failed RDP login attempts.
+2. Verify Event ID 4625 in Windows Event Viewer.
+3. Verify the events in Splunk.
+4. Run the detection search.
+5. Confirm whether the threshold is met.
+6. Verify the scheduled alert triggers.
+
+
+The detection scenarios are associated with the following MITRE ATT&CK techniques.
+
+| Technique ID | Technique                                | Relevance                               |
+| ------------ | ---------------------------------------- | --------------------------------------- |
+| T1110.001    | Password Guessing                        | Repeated failed authentication attempts |
+| T1021.001    | Remote Services: Remote Desktop Protocol | RDP access monitoring                   |
+
+### MITRE ATT&CK References
+
+- Password Guessing: [https://attack.mitre.org/techniques/T1110/001/](https://attack.mitre.org/techniques/T1110/001/)
+- Remote Desktop Protocol: [https://attack.mitre.org/techniques/T1021/001/](https://attack.mitre.org/techniques/T1021/001/)
+
+These mappings describe the behavior being monitored; they do not establish that a real attack occurred.
+
+
+# 12. Investigation Findings
+
+The investigation focuses on identifying and analyzing failed RDP authentication activity generated in the isolated lab.
+
+### Investigation Workflow
+
+1. Generate controlled authentication failures.
+2. Identify Windows Security Event ID 4625.
+3. Locate the corresponding events in Splunk.
+4. Identify the source network address.
+5. Identify the targeted user account.
+6. Examine logon type and failure reason.
+7. Correlate failed and successful authentication events.
+8. Determine whether the activity meets the detection threshold.
+
+### Investigation Evidence
+
+| Evidence              | Description                          |
+| --------------------- | ------------------------------------ |
+| Windows Event ID 4625 | Failed authentication                |
+| Source IP             | Origin of the authentication attempt |
+| Target Account        | Account being accessed               |
+| Logon Type 10         | RemoteInteractive authentication     |
+| Event Timestamp       | Time of the activity                 |
+| Splunk Search Results | Centralized investigation evidence   |
+
+### Investigation Result
+
+Document the actual results after completing the test:
+
+- Number of failed authentication events: 10
+- Source IP address: 192.168.56.102
+- Target account: 192.168.56.104  Windows 10
+- Detection threshold: 5 min
+- Detection outcome: TRUE POSITIVE
 
 
 
