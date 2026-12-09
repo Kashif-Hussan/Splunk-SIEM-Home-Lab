@@ -201,14 +201,14 @@ http://localhost:8000
 
 ## Implementation Steps
 
-## Step 1: Configure the VirtualBox Environment
+### Step 1: Configure the VirtualBox Environment
 
 - Create Kali Linux and Windows 10 virtual machines.
 - Configure both virtual machines with Host-Only networking.
 - Verify network connectivity between the machines.
 - Confirm the IP addresses of both systems.
 
-## Step 2: Install and Configure Splunk Enterprise
+### Step 2: Install and Configure Splunk Enterprise
 
 Install Splunk Enterprise on the Kali Linux machine.
 
@@ -226,7 +226,7 @@ sudo /opt/splunk/bin/splunk start
 
 Access Splunk Web through port 8000.
 
-## Step 3: Configure Splunk Receiving
+### Step 3: Configure Splunk Receiving
 
 Enable receiving on TCP port 9997.
 
@@ -242,7 +242,7 @@ Configure the receiving port:
 
 Verify that the receiving port is listening.
 
-## Step 4: Install Splunk Universal Forwarder
+### Step 4: Install Splunk Universal Forwarder
 
 Install Splunk Universal Forwarder on Windows 10.
 
@@ -266,7 +266,7 @@ Verify the destination:
 .\splunk.exe list forward-server
 ```
 
-## Step 5: Enable Windows Security Event Collection
+### Step 5: Enable Windows Security Event Collection
 
 Configure Windows audit policies to monitor successful and failed authentication events.
 
@@ -295,7 +295,7 @@ disabled = 0
 index = main
 ```
 
-## Step 6: Install and Configure Sysmon
+### Step 6: Install and Configure Sysmon
 
 Download Sysmon from Microsoft Sysinternals.
 
@@ -324,7 +324,7 @@ Restart the Universal Forwarder service:
 Restart-Service SplunkForwarder
 ```
 
-## Step 7: Verify Log Collection
+### Step 7: Verify Log Collection
 
 Search for incoming events:
 
@@ -347,7 +347,7 @@ index=main
 | stats count by sourcetype
 ```
 
-## Step 8: Generate Controlled Test Events
+### Step 8: Generate Controlled Test Events
 
 Use a dedicated lab test account to generate a small number of failed RDP authentication events.
 
@@ -364,7 +364,7 @@ Verify that the same events are available in Splunk.
 All testing is restricted to the authorized isolated home lab.
 
 
-## SPL Detection Queries
+# SPL Detection Queries
 
 This section contains the primary SPL queries used for security monitoring and investigation.
 
@@ -379,7 +379,7 @@ index=main sourcetype="WinEventLog:Security"
 
 **Purpose:** Display recent Windows Security events.
 
-# Query 2: Count Windows Events by Event ID
+### Query 2: Count Windows Events by Event ID
 
 ```spl
 index=main EventCode=*
@@ -389,7 +389,7 @@ index=main EventCode=*
 
 **Purpose:** Identify the most frequently generated Windows event types.
 
-## Query 3: Detect Failed Login Attempts
+### Query 3: Detect Failed Login Attempts
 
 ```spl
 index=main EventCode=4625
@@ -400,7 +400,7 @@ index=main EventCode=4625
 
 **Purpose:** Investigate failed authentication attempts.
 
-## Query 4: Monitor Successful Logins
+### Query 4: Monitor Successful Logins
 
 ```spl
 index=main EventCode=4624
@@ -411,7 +411,7 @@ index=main EventCode=4624
 
 **Purpose:** Identify successful authentication activity.
 
-## Query 5: Identify Top Failed Login Source IPs
+### Query 5: Identify Top Failed Login Source IPs
 
 ```spl
 index=main EventCode=4625
@@ -422,7 +422,7 @@ index=main EventCode=4625
 
 **Purpose:** Identify source addresses associated with repeated authentication failures.
 
-## Query 6: Detect Repeated Failed RDP Logins
+### Query 6: Detect Repeated Failed RDP Logins
 
 ```spl
 index=main EventCode=4625 Logon_Type=10
@@ -437,7 +437,7 @@ index=main EventCode=4625 Logon_Type=10
 
 **Purpose:** Identify five or more failed RemoteInteractive authentication attempts from the same source against the same account within a ten-minute time window.
 
-## Query 7: Visualize Failed Login Activity
+### Query 7: Visualize Failed Login Activity
 
 ```spl
 index=main EventCode=4625
@@ -446,7 +446,7 @@ index=main EventCode=4625
 
 **Purpose:** Identify spikes in failed authentication activity.
 
-## Query 8: Monitor Sysmon Process Creation
+### Query 8: Monitor Sysmon Process Creation
 
 ```spl
 index=main EventCode=1
@@ -456,7 +456,7 @@ index=main EventCode=1
 
 **Purpose:** Investigate process execution and parent-child relationships.
 
-## Query 9: Monitor Sysmon Network Connections
+### Query 9: Monitor Sysmon Network Connections
 
 ```spl
 index=main EventCode=3
@@ -466,7 +466,7 @@ index=main EventCode=3
 
 **Purpose:** Monitor network connection telemetry.
 
-## Query 10: Monitor DNS Queries
+### Query 10: Monitor DNS Queries
 
 ```spl
 index=main EventCode=22
