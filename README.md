@@ -654,4 +654,81 @@ Document the actual results after completing the test:
 - Detection outcome: TRUE POSITIVE
 
 
+# 13. Skills Demonstrated
+
+### SIEM Administration
+
+- Splunk Enterprise installation and configuration.
+- Receiving port configuration.
+- Universal Forwarder management.
+- Centralized log collection.
+
+### Windows Security Monitoring
+
+- Windows Security auditing.
+- Event ID analysis.
+- Sysmon configuration.
+- Authentication monitoring.
+
+### Detection Engineering
+
+- SPL query development.
+- Failed login detection.
+- Authentication event correlation.
+- Threshold-based detection logic.
+
+### SOC Operations
+
+- Security event investigation.
+- Endpoint monitoring.
+- Network activity analysis.
+- Dashboard development.
+- Alert configuration and validation.
+- MITRE ATT&CK mapping.
+
+### Documentation and Reporting
+
+- Technical documentation.
+- Evidence collection.
+- GitHub project management.
+- Incident investigation reporting.
+
+# 14. Limitations and Future Improvements
+
+### Current Project Scope
+
+This lab is designed for learning and demonstration in an isolated virtual environment.
+
+Potential limitations include:
+
+- Limited log sources compared with an enterprise SOC.
+- Lab-generated events rather than production attack telemetry.
+- Detection accuracy depends on available event fields.
+- Scheduled alert availability depends on Splunk licensing.
+- No production-grade incident response integration.
+
+### Future Improvements
+
+- Integrate additional Windows endpoints.
+- Add Linux authentication monitoring.
+- Create correlation searches for multiple detection scenarios.
+- Implement additional MITRE ATT&CK use cases.
+- Improve detection logic to reduce false positives.
+- Add automated alert notifications.
+- Integrate threat intelligence enrichment.
+- Expand the dashboard with endpoint and network monitoring.
+- Document incident response playbooks.
+
+# 15. Disclaimer
+
+This project was developed for educational and cybersecurity learning purposes within an isolated VirtualBox home lab.
+
+All security testing and authentication simulations are performed only against systems owned by or explicitly authorized for the project.
+
+This repository is intended to demonstrate SIEM administration, security monitoring, SPL development, detection engineering, and SOC investigation skills.
+
+No unauthorized systems or networks are targeted.
+
+
+
 
