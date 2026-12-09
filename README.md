@@ -38,3 +38,28 @@ Incident investigation and documentation.
 Project Type: Cybersecurity / SOC Home Lab
 Primary Focus: SIEM Operations and Detection Engineering
 Environment: Isolated VirtualBox Network
+
+
+## Project Objectives
+
+The main objectives of this project are:
+
+Deploy Splunk Enterprise as a centralized SIEM platform.
+
+Configure Splunk Universal Forwarder to transmit Windows logs.
+
+Enable Windows Security auditing for authentication monitoring.
+
+Install Sysmon to capture endpoint process and network telemetry.
+
+Collect and analyze Windows Security and Sysmon events.
+
+Develop SPL queries to investigate suspicious activities.
+
+Detect repeated failed RDP authentication attempts.
+
+Build a security monitoring dashboard.
+
+Configure alerts for suspicious authentication activity.
+
+Document findings using SOC investigation practices.
