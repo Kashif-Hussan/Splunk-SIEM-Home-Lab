@@ -529,3 +529,37 @@ index=main EventCode=22
 | Objective      | Review endpoint network activity |
 
 
+
+#9. SOC Security Monitoring Dashboard
+
+A centralized dashboard was designed to provide visibility into Windows authentication events and endpoint activity.
+
+### Dashboard Name
+
+**RDP Security Monitoring Dashboard**
+
+### Dashboard Panels
+
+| Panel                        | Visualization | Purpose                              |
+| ---------------------------- | ------------- | ------------------------------------ |
+| Total Failed Logins          | Single Value  | Monitor failed authentication volume |
+| Successful Logins            | Single Value  | Monitor successful authentication    |
+| Failed Logins Over Time      | Line Chart    | Identify authentication spikes       |
+| Top Source IPs               | Bar Chart     | Identify frequent failure sources    |
+| Login Success vs Failure     | Pie Chart     | Compare authentication outcomes      |
+| Recent Authentication Events | Table         | Investigate recent login activity    |
+
+### Additional Monitoring
+
+The dashboard can be expanded with:
+
+- Sysmon process execution monitoring.
+- Endpoint network connections.
+- DNS query activity.
+- Privileged logon monitoring.
+- Suspicious authentication patterns.
+
+
+
+
+
