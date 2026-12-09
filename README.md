@@ -171,7 +171,7 @@ The following architecture represents the lab environment and security event col
 Windows-to-Splunk connectivity was checked using PowerShell:
 
 ```powershell
-Test-NetConnection YOUR_KALI_IP -Port 9997
+Test-NetConnection 192.168.56.101 -Port 9997
 ```
 
 Expected result:
@@ -189,7 +189,7 @@ sudo ss -tulpn | grep 9997
 ### Splunk Web Access
 
 ```text
-http://localhost:8000
+http://192.168.56.101:8000
 ```
 
 ## 6. Implementation Steps
@@ -250,7 +250,7 @@ Configure the Splunk receiving destination:
 ```powershell
 cd "C:\Program Files\SplunkUniversalForwarder\bin"
 
-.\splunk.exe add forward-server YOUR_KALI_IP:9997
+.\splunk.exe add forward-server 192.168.56.101:9997
 ```
 
 Verify the destination:
@@ -683,7 +683,6 @@ Document the actual results after completing the test:
 
 - Technical documentation.
 - Evidence collection.
-- GitHub project management.
 - Incident investigation reporting.
 
 # 14. Limitations and Future Improvements
