@@ -13,7 +13,7 @@ This project demonstrates the deployment and configuration of a Security Informa
 
 The primary objective is to simulate a real-world SOC monitoring environment in which security logs are collected, centralized, analyzed, and investigated to identify suspicious activities.
 
-The lab uses Windows Server 2022 as the monitored endpoint, Sysmon for enhanced endpoint visibility, and Splunk Universal Forwarder for log collection and forwarding to Splunk Enterprise.
+The lab uses Windows-10 as the monitored endpoint, Sysmon for enhanced endpoint visibility, and Splunk Universal Forwarder for log collection and forwarding to Splunk Enterprise.
 
 The main detection use case focuses on identifying repeated failed Remote Desktop Protocol (RDP) authentication attempts using Windows Security Event ID 4625.
 
@@ -63,57 +63,6 @@ Environment: Isolated VirtualBox Network
 10.Configure alerts for suspicious authentication activity.
 
 11.Document findings using SOC investigation practices.
-
-
-# 🛡️ Splunk SIEM Home Lab
-
-## Windows Security Monitoring & RDP Brute Force Detection
-
-\<p align="center">   \<strong>A Practical Security Operations Center (SOC) Home Lab Project\</strong> \</p>
-
-\<p align="center">   \<img src="[https://img.shields.io/badge/SIEM-Splunk%20Enterprise-black?logo=splunk](https://img.shields.io/badge/SIEM-Splunk%20Enterprise-black?logo=splunk)" />   \<img src="[https://img.shields.io/badge/OS-Windows%20Server%202022-blue](https://img.shields.io/badge/OS-Windows%20Server%202022-blue)" />   \<img src="[https://img.shields.io/badge/Endpoint-Sysmon-orange](https://img.shields.io/badge/Endpoint-Sysmon-orange)" />   \<img src="[https://img.shields.io/badge/Language-SPL-green](https://img.shields.io/badge/Language-SPL-green)" />   \<img src="[https://img.shields.io/badge/Virtualization-VirtualBox-blue](https://img.shields.io/badge/Virtualization-VirtualBox-blue)" />   \<img src="[https://img.shields.io/badge/Focus-SOC%20Analyst-red](https://img.shields.io/badge/Focus-SOC%20Analyst-red)" /> \</p>
-
----
-
-# 📌 1. Project Overview
-
-This project demonstrates the deployment and configuration of a **Security Information and Event Management (SIEM)** solution using Splunk Enterprise in an isolated VirtualBox home lab.
-
-The primary objective is to simulate a real-world SOC monitoring environment in which security logs are collected, centralized, analyzed, and investigated to identify suspicious activities.
-
-The lab uses Windows Server 2022 as the monitored endpoint, Sysmon for enhanced endpoint visibility, and Splunk Universal Forwarder for log collection and forwarding to Splunk Enterprise.
-
-The main detection use case focuses on identifying repeated failed Remote Desktop Protocol (RDP) authentication attempts using Windows Security Event ID 4625.
-
-The project demonstrates an end-to-end security monitoring workflow:
-
-- SIEM deployment and configuration.
-- Centralized Windows log collection.
-- Endpoint monitoring using Sysmon.
-- SPL-based security event analysis.
-- RDP brute-force detection.
-- SOC dashboard development.
-- Security alert configuration and validation.
-- Incident investigation and documentation.
-
-**Project Type:** Cybersecurity / SOC Home Lab
-**Primary Focus:** SIEM Operations and Detection Engineering
-**Environment:** Isolated VirtualBox Network
-
-# 🎯 2. Project Objectives
-
-The main objectives of this project are:
-
-1. Deploy Splunk Enterprise as a centralized SIEM platform.
-2. Configure Splunk Universal Forwarder to transmit Windows logs.
-3. Enable Windows Security auditing for authentication monitoring.
-4. Install Sysmon to capture endpoint process and network telemetry.
-5. Collect and analyze Windows Security and Sysmon events.
-6. Develop SPL queries to investigate suspicious activities.
-7. Detect repeated failed RDP authentication attempts.
-8. Build a security monitoring dashboard.
-9. Configure alerts for suspicious authentication activity.
-10. Document findings using SOC investigation practices.
 
 
 ## Lab Architecture
@@ -170,4 +119,57 @@ The following architecture represents the lab environment and security event col
               | Investigation  |
               +----------------+
 ```
+
+
+## Log Collection Workflow
+
+* Windows 10 generates authentication and system events.
+
+* Sysmon captures endpoint process and network telemetry.
+
+* Splunk Universal Forwarder collects configured Windows event channels.
+
+* Events are forwarded to Splunk Enterprise over TCP port 9997.
+
+* Splunk indexes the incoming events.
+
+* SPL queries identify suspicious authentication and endpoint activity.
+
+* Dashboard visualizations display security monitoring results.
+
+
+## Technologies and Tools
+
+| Technology                 | Purpose                                    |
+| -------------------------- | ------------------------------------------ |
+| Oracle VirtualBox          | Virtualization platform                    |
+| Kali Linux                 | SIEM host                                  |
+| Windows 10                 | Monitored endpoint                         |
+| kali Linux                 | security testing environment
+| Splunk Enterprise          | SIEM platform                              |
+| Splunk Universal Forwarder | Log collection and forwarding              |
+| Microsoft Sysmon           | Endpoint telemetry                         |
+| Windows Event Viewer       | Security event investigation               |
+| PowerShell                 | Windows administration                     |
+| SPL                        | Security log analysis and detection        |
+
+
+## Environment and Network Configuration
+
+### Virtual Machine Configuration
+
+| Component              | Configuration       |
+| ---------------------- | ------------------- |
+| SIEM Machine           | Kali Linux          |
+| Monitored Endpoint     | Windows 10          |
+| Hypervisor             | Oracle VirtualBox   |
+| Network Adapter        | Host-Only           |
+| Network Subnet         | 192.168.56.0/24     |
+| Windows 10 IP          | 192.168.56.104      |
+| Kali IP                | 192.168.56.102      |
+| Splunk Web Port        | 8000                |
+| Splunk Receiving Port  | 9997                |
+| Windows Security Index | main                |
+| Sysmon Index           | main                |
+
 
