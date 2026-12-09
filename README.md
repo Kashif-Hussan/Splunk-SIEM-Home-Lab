@@ -476,3 +476,56 @@ index=main EventCode=22
 
 **Purpose:** Review DNS query activity.
 
+
+
+## Detection Use Cases
+
+### Detection 01: Repeated Failed RDP Authentication
+
+| Attribute       | Details                              |
+| --------------- | ------------------------------------ |
+| Detection Name  | Repeated Failed RDP Login            |
+| Data Source     | Windows Security Logs                |
+| Event ID        | 4625                                 |
+| Logon Type      | 10                                   |
+| Detection Logic | Five or more failures in ten minutes |
+| Severity        | Medium – configurable                |
+| Objective       | Identify potential password guessing |
+
+**Investigation steps:**
+
+1. Identify the source IP address.
+2. Identify the targeted account.
+3. Review the authentication timestamps.
+4. Examine the failure reason.
+5. Correlate with successful logins.
+6. Determine whether the activity is authorized or suspicious.
+
+### Detection 02: Successful Login Monitoring
+
+| Attribute      | Details                              |
+| -------------- | ------------------------------------ |
+| Detection Name | Successful Authentication Monitoring |
+| Data Source    | Windows Security Logs                |
+| Event ID       | 4624                                 |
+| Objective      | Monitor successful account access    |
+
+### Detection 03: Suspicious Process Monitoring
+
+| Attribute      | Details                                  |
+| -------------- | ---------------------------------------- |
+| Detection Name | Process Execution Monitoring             |
+| Data Source    | Sysmon                                   |
+| Event ID       | 1                                        |
+| Objective      | Investigate unexpected process execution |
+
+### Detection 04: Network Connection Monitoring
+
+| Attribute      | Details                          |
+| -------------- | -------------------------------- |
+| Detection Name | Endpoint Network Monitoring      |
+| Data Source    | Sysmon                           |
+| Event ID       | 3                                |
+| Objective      | Review endpoint network activity |
+
+
