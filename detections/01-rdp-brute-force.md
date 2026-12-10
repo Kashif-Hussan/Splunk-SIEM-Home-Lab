@@ -3,7 +3,7 @@
 ## Detection Objective
 
 Identify repeated failed Remote Desktop logon
-attempts against Windows Server 2022.
+attempts against Windows 10
 
 ## Data Source
 
