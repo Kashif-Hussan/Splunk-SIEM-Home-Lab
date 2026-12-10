@@ -1,0 +1,6 @@
+index=main EventCode=4625 Logon_Type=10
+| bin _time span=5m
+| stats count as failed_attempts
+  by _time, Account_Name, Source_Network_Address
+| where failed_attempts >= 5
+| sort - failed_attempts
