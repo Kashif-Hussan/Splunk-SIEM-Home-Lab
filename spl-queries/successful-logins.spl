@@ -1,0 +1,96 @@
+index=main EventCode=4624
+| stats count by Account_Name, Logon_Type
+| sort - count# Windows Audit Policy Configuration
+
+## Overview
+
+Windows Advanced Audit Policies are configured to capture security-related activities, including successful logons, failed logon attempts, account management events, and privilege usage.
+
+These policies help generate Windows Security Event Logs that are forwarded to Splunk Enterprise for monitoring, detection, and investigation.
+
+## Audit Policy Commands
+
+Run the following commands in **PowerShell as Administrator** on Windows Server 2022.
+
+### 1. Logon Events
+
+```powershell
+# Audit successful and failed logon attempts
+auditpol /set /subcategory:"Logon" /success:enable /failure:enable
+```
+
+### 2. Account Logon Events
+
+```powershell
+# Audit account logon activity
+auditpol /set /subcategory:"Credential Validation" /success:enable /failure:enable
+```
+
+### 3. Account Management
+
+```powershell
+# Audit user account management
+auditpol /set /subcategory:"User Account Management" /success:enable /failure:enable
+
+# Audit security group management
+auditpol /set /subcategory:"Security Group Management" /success:enable /failure:enable
+```
+
+### 4. Process Tracking
+
+```powershell
+# Audit process creation
+auditpol /set /subcategory:"Process Creation" /success:enable
+```
+
+### 5. Privilege Use
+
+```powershell
+# Audit sensitive privilege use
+auditpol /set /subcategory:"Sensitive Privilege Use" /success:enable /failure:enable
+```
+
+### 6. Policy Change
+
+```powershell
+# Audit audit policy changes
+auditpol /set /subcategory:"Audit Policy Change" /success:enable /failure:enable
+```
+
+## Verify Audit Policies
+
+Use the following command to verify the configured audit policies:
+
+```powershell
+auditpol /get /category:*
+```
+
+## Expected Security Event IDs
+
+| Event ID | Description |
+|---|---|
+| 4624 | Successful logon |
+| 4625 | Failed logon |
+| 4648 | Logon using explicit credentials |
+| 4672 | Special privileges assigned to new logon |
+| 4688 | Process creation |
+| 4720 | User account created |
+| 4722 | User account enabled |
+| 4725 | User account disabled |
+| 4726 | User account deleted |
+| 4732 | Member added to security-enabled local group |
+| 4740 | User account locked out |
+| 4719 | System audit policy changed |
+
+## Splunk Integration
+
+After enabling these policies:
+
+1. Windows Server generates Security audit events.
+2. Splunk Universal Forwarder collects the configured Windows Security logs.
+3. Events are forwarded to Splunk Enterprise.
+4. Splunk indexes the events for searching, monitoring, and detection.
+
+## Security Note
+
+These configurations are intended for an isolated cybersecurity home lab. Run PowerShell with administrative privileges and verify that the required Windows audit subcategories are available on your system.
