@@ -10,9 +10,9 @@ required virtual machines.
 Install Kali Linux and configure the
 Host-Only network.
 
-## 3. Windows Server Setup
+## 3. Windows 10 Setup
 
-Install Windows Server 2022.
+Install Windows 10.
 
 Configure the network and enable
 Remote Desktop where required.
