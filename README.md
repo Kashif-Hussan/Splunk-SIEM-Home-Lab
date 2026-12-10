@@ -733,7 +733,7 @@ No unauthorized systems or networks are targeted.
 ---
 
 \<p align="center">   \<strong>Built as a Practical SOC Analyst Home Lab Project\</strong>   \<br/>   \<sub>SIEM | Security Monitoring | Detection Engineering | Incident Investigation\</sub> \</p>
-
+---
 
 
 
