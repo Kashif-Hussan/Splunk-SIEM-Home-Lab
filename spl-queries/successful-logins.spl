@@ -1,4 +1,4 @@
-```text
+```bash
 index=main EventCode=4624
 | stats count by Account_Name, Logon_Type
 | sort - count# Windows Audit Policy Configuration
